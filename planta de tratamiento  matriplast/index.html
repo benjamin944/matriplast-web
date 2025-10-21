@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MATRIPLAST SPA</SPAn></title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#00d4ff; --muted:#000000; --glass:rgba(255,255,255,0.04);
+      --radius:18px; --gap:20px; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box; margin:0; padding:0;}
+    html,body{height:100%;overflow-x:hidden;font-family:Inter,system-ui,sans-serif;position:relative;}
+
+    /* ==== FONDO DE AGUA ANIMADO PARA TODA LA PÁGINA ==== */
+    body::before, body::after {
+      content:"";
+      position:absolute;
+      top:0; left:0;
+      width:200%; height:200%;
+      border-radius:50%;
+      background: radial-gradient(circle at 50% 50%, rgba(0,212,255,0.2), rgba(0,0,60,0.8));
+      animation: wave 15s linear infinite;
+      z-index:-2;
+      opacity:0.4;
+    }
+    body::after {
+      animation-duration:25s;
+      opacity:0.25;
+      background: radial-gradient(circle at 50% 50%, rgba(0,212,255,0.15), rgba(0,0,50,0.9));
+    }
+    @keyframes wave {
+      0% { transform: translateX(0) translateY(0) rotate(0deg);}
+      50% { transform: translateX(-15%) translateY(5%) rotate(180deg);}
+      100% { transform: translateX(0) translateY(0) rotate(360deg);}
+    }
+
+    /* ==== CONTENIDO SOBRE EL FONDO ==== */
+    .wrap{max-width:1200px;margin:40px auto;padding:28px;display:grid;grid-template-columns:1fr;gap:24px;position:relative; z-index:1;}
+    header{display:flex;align-items:center;gap:18px; flex-wrap:wrap;}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo img{width:84px;height:84px;object-fit:contain;border-radius:12px;background:linear-gradient(135deg,#062034,#0b2740)}
+    h1{font-size:28px;margin:0}
+    .tag{color:var(--muted);font-size:14px}
+
+    .hero{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:20px;padding:22px;display:grid;grid-template-columns:1fr 380px;gap:20px;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .hero img{width:100%;border-radius:16px;object-fit:cover;height:100%}
+    .lead{line-height:1.6}
+    .kpis{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+    .kpi{background:var(--glass);padding:12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
+    .kpi strong{font-size:18px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,var(--accent),#7cf0ff);color:#012;font-weight:700;text-decoration:none}
+
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .gallery img{width:100%;height:200px;object-fit:cover;border-radius:14px;transition:transform .3s}
+    .gallery img:hover{transform:scale(1.05)}
+
+    footer{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px; flex-wrap:wrap;}
+
+    .fade-up{opacity:0;transform:translateY(8px);animation:fu 800ms forwards}
+    @keyframes fu{to{opacity:1;transform:none}}
+
+    @media(max-width:920px){
+      .hero{grid-template-columns:1fr}
+      .wrap{margin:20px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <header class="fade-up">
+      <div class="logo">
+        <img src="logo . webp.jpeg" alt="Logo Matriplast" />
+        <div>
+          <h1>MATRIPLAST SPA</h1>
+          <div class="tag">Solución integral para el reciclaje y valorización de plásticos • Excelencia profesional • La mejor calidad</div>
+        </div>
+      </div>
+      <div style="margin-left:auto;text-align:right">
+        <div class="tag">Fecha: <strong id="today"></strong></div>
+        <div class="tag">Ubicación: Zona Industrial — Maipú, Camino El Olivo 41 / Santiago</div>
+      </div>
+    </header>
+
+    <!-- Presentación -->
+    <section class="hero fade-up">
+      <div>
+        <h2>¿Se preguntan, quiénes somos?</h2>
+        <p class="lead">
+          Somos <strong>MATRIPLAST SPA</strong>, empresa chilena dedicada a la fabricación y valorización de productos plásticos.
+          Con más de <strong>30 años de trayectoria</strong>, somos líderes en soluciones sostenibles y compromiso ambiental.
+        </p>
+        <div class="kpis">
+          <div class="kpi"><span>Experiencia en el rubro</span><strong>30+ años</strong></div>
+          <div class="kpi"><span>Personal calificado</span><strong>Equipo profesional</strong></div>
+          <div class="kpi"><span>Operación nacional</span><strong>Todo Chile</strong></div>
+        </div>
+      </div>
+      <img src="ma.webp" alt="Planta industrial">
+    </section>
+
+    <!-- Qué hacemos -->
+    <section class="hero fade-up">
+      <div>
+        <h2>¿Qué hacemos?</h2>
+        <p class="lead">
+          Ofrecemos una amplia gama de productos y servicios para mejorar el ambiente:
+        </p>
+        <ul>
+          <li>♻️ <strong>Fosas sépticas y plantas de tratamiento</strong></li>
+          <li>💧 Estanques para acumulación de agua</li>
+          <li>🚽 Baños químicos</li>
+          <li>🛶 Kayaks y productos industriales</li>
+          <li>🧱 Pallets plásticos reutilizables</li>
+        </ul>
+      </div>
+      <img src="fosas.webp.jpeg" alt="Productos Matriplast">
+    </section>
+
+    <!-- Planta de tratamiento -->
+    <section class="hero fade-up">
+      <div>
+        <h2>Planta de Tratamiento de Plástico</h2>
+        <p class="lead">
+          Procesamos residuos plásticos post-industriales y post-consumo transformándolos en materias primas reutilizables:
+        </p>
+        <ul>
+          <li>Recepción y clasificación de materiales.</li>
+          <li>Limpieza, triturado y separación avanzada.</li>
+          <li>Extrusión y generación de pellets reciclados.</li>
+          <li>Valorización energética y reducción de CO₂.</li>
+        </ul>
+        <div class="kpis">
+          <div class="kpi"><span>Capacidad anual</span><strong>8,000 Tn</strong></div>
+          <div class="kpi"><span>Recuperación efectiva</span><strong>85%</strong></div>
+          <div class="kpi"><span>Reducción CO₂</span><strong>6,400 Tn/año</strong></div>
+        </div>
+      </div>
+      <img src="planta de tratamiento.webp.jpg" alt="Reciclaje plástico">
+    </section>
+
+    <!-- Galería -->
+    <section class="fade-up">
+      <h2>Galería de nuestra planta</h2>
+      <div class="gallery">
+        <img src="car.jpg" alt="Maquinaria de reciclaje">
+        <img src="estanques.webp" alt="Equipo técnico">
+        <img src="ingresa.webp" alt="Proceso de tratamiento">
+        <img src="foto.jpg" alt="Pellets reciclados">
+      </div>
+    </section>
+
+    <footer class="fade-up">
+      <div>© 2025 Matriplast — Innovación y Economía Circular</div>
+      <div class="tag">📞 +56 9 1234 5678 • ✉️ comercial@matriplast.cl • RUT 77.722.458-1</div>
+    </footer>
+  </div>
+
+  <script>
+    const d = new Date();
+    document.getElementById('today').textContent = d.toLocaleDateString('es-CL', {year:'numeric',month:'long',day:'numeric'});
+  </script>
+</body>
+<section class="formulario-compra">
+    <h3>Formulario de Compra</h3>
+    <form>
+      <label for="nombre">Nombre completo:</label>
+      <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+
+      <label for="email">Correo electrónico:</label>
+      <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required>
+
+      <label for="fecha">Fecha de entrega (5 a 7 días hábiles):</label>
+      <input type="date" id="fecha" name="fecha" required>
+
+      <label for="direccion">Dirección de entrega:</label>
+      <textarea id="direccion" name="direccion" rows="3" placeholder="Tu dirección completa" required></textarea>
+
+      <button type="submit">Enviar Pedido</button>
+    </form>
+  </section>
+
+  <footer>
+    © 2025 Matriplast - Todos los derechos reservados.
+  </footer>
+
+</body>
+</html>
+
